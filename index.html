@@ -14,112 +14,371 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#13161c;--fg:#e8eaf0;--muted:#9aa3b4;--line:#2a303b;--accent:#e08a74;--card:#1a1e26;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#13161c;--fg:#e8eaf0;--muted:#9aa3b4;--line:#2a303b;--accent:#e08a74;--card:#1a1e26;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.75;
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.75;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px}
 main{max-width:68ch;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 h1{font-family:var(--display);font-size:1.9rem;line-height:1.3;margin:0;text-wrap:balance}
 h2{font-family:var(--display);font-size:1.15rem;margin:0 0 6px;color:var(--accent)}
-p,ul{margin:0}
-ul{padding-inline-start:1.2em}
+p,ul,ol{margin:0}
+ul,ol{padding-inline-start:1.2em}
+li+li{margin-top:4px}
 .meta{color:var(--muted);font-size:.9rem}
-section{display:flex;flex-direction:column;gap:4px}
+section{display:flex;flex-direction:column;gap:6px;scroll-margin-top:16px}
 a{color:var(--accent)}
-.en{direction:ltr;text-align:left;border-top:1px solid var(--line);padding-top:28px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;flex-direction:column;gap:6px}
+.lang{display:flex;gap:10px;align-items:center;font-size:.95rem;color:var(--muted)}
+.lang a{text-decoration:none;font-weight:700}
+.block{display:flex;flex-direction:column;gap:28px;scroll-margin-top:16px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.summary ul{list-style:none;padding:0}
+.summary li{display:flex;gap:10px}
+.summary li::before{content:"✓";color:var(--accent);font-weight:700;flex:none}
+.toc ol{padding-inline-start:1.6em;column-count:2;column-gap:2.5em}
+.toc li{break-inside:avoid}
+@media (max-width:520px){.toc ol{column-count:1}}
+/* Flex items keep their content's width unless allowed to shrink: without this the table widened the page. */
+main>*,.block>*,section>*{min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.6}
+th,td{padding:9px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{color:var(--muted);font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--card) 85%,var(--line))}
+td:first-child{font-weight:500;min-width:11em}
+.en{direction:ltr;text-align:left;border-top:1px solid var(--line);padding-top:28px}
 .en h1{font-size:1.5rem}
 code{font-size:.95em}
 </style>
-
 </head>
 <body>
-<main dir="rtl" lang="ar">
+<main>
+
+<div class="block" id="ar" dir="rtl" lang="ar">
   <header>
+    <nav class="lang" aria-label="اللغة"><a href="#ar">العربية</a><span aria-hidden="true">|</span><a href="#en" lang="en">English</a></nav>
     <h1>سياسة الخصوصية للعبة «معارك»</h1>
     <p class="meta">آخر تحديث: 18 ديسمبر 2026</p>
   </header>
 
-  <section>
-    <h2>مقدمة</h2>
-    <p>توضح هذه السياسة كيف تتعامل لعبة «معارك» على أجهزة Android وWindows مع معلومات المستخدمين. باستخدامك اللعبة فإنك توافق على ما ورد في هذه السياسة.</p>
+  <div class="summary">
+    <h2>باختصار</h2>
+    <ul>
+      <li>لا إعلانات ولا تتبّع، ولا نبيع أي بيانات.</li>
+      <li>اللعب على جهاز واحد لا يرسل شيئاً، ولا يحتاج إلى الإنترنت.</li>
+      <li>في «لعب جماعي» تستعمل اللعبة خدمة Epic لإنشاء الغرف وتجميع الأجهزة فقط.</li>
+      <li>تنتقل حركات المباراة والصوت والرسائل بين أجهزة اللاعبين مباشرة، ولا يُحفظ الصوت ولا الرسائل.</li>
+      <li>لا يُفتح المايك إلا بزره وبعد إذنك.</li>
+      <li>لأي سؤال: <span dir="ltr">ibrahim.hulayil@gmail.com</span></li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="المحتويات">
+    <h2>المحتويات</h2>
+    <ol>
+      <li><a href="#ar-who">من نحن</a></li>
+      <li><a href="#ar-collect">ما نجمعه</a></li>
+      <li><a href="#ar-table">جدول البيانات</a></li>
+      <li><a href="#ar-online">اللعب الجماعي عبر الإنترنت</a></li>
+      <li><a href="#ar-voice">الدردشة الصوتية</a></li>
+      <li><a href="#ar-text">الدردشة الكتابية</a></li>
+      <li><a href="#ar-share">المشاركة</a></li>
+      <li><a href="#ar-transfer">نقل البيانات خارج المملكة</a></li>
+      <li><a href="#ar-retention">مدة الاحتفاظ</a></li>
+      <li><a href="#ar-security">الأمان</a></li>
+      <li><a href="#ar-rights">حقوقك وطلب الحذف</a></li>
+      <li><a href="#ar-perms">الأذونات</a></li>
+      <li><a href="#ar-children">الأطفال</a></li>
+      <li><a href="#ar-changes">التغييرات</a></li>
+      <li><a href="#ar-contact">التواصل</a></li>
+    </ol>
+  </nav>
+
+  <section id="ar-who">
+    <h2>من نحن</h2>
+    <p>«معارك» لعبة يطوّرها إبراهيم الهليل، وهو المسؤول عن البيانات التي تتناولها هذه السياسة. وتشرح السياسة ما تتعامل معه اللعبة من بيانات على Android وWindows، ولماذا، ومن يراه، وكيف تتحكم فيه. وباستعمالك اللعبة توافق على ما ورد فيها.</p>
   </section>
 
-  <section>
-    <h2>البيانات التي نجمعها</h2>
-    <p>في اللعب على جهاز واحد لا تجمع اللعبة أي بيانات شخصية أو بيانات عن الجهاز، ولا تتصل بالإنترنت، ولا تتطلب إنشاء حساب أو تسجيل دخول. لا تحتوي اللعبة على إعلانات، ولا تستخدم أدوات تحليلات أو تتبّع أو معرّف الإعلانات. أما ما يُرسل عند استعمال ميزة «لعب جماعي» والدردشة الصوتية فيها فمبيّن في القسمين التاليين.</p>
+  <section id="ar-collect">
+    <h2>ما نجمعه</h2>
+    <p>حين تلعب على جهاز واحد لا تجمع اللعبة أي بيانات شخصية أو بيانات عن جهازك، ولا تتصل بالإنترنت، ولا تطلب حساباً ولا تسجيل دخول. ولا تعرض إعلانات، ولا تستعمل أدوات تحليلات أو تتبّع أو معرّف الإعلانات.</p>
+    <p>ولا يتصل التطبيق بأي جهة إلا حين تفتح «لعب جماعي». وما يُرسل حينها مبيّن في الجدول التالي وفي الأقسام بعده.</p>
   </section>
 
-  <section>
+  <section id="ar-table">
+    <h2>جدول البيانات</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>البيانات</th><th>من يراها</th><th>لماذا</th><th>المدة</th></tr></thead>
+        <tbody>
+          <tr><td>الاسم الذي تكتبه في «لعب جماعي»</td><td>Epic ولاعبو الغرفة</td><td>ليعرفك اللاعبون</td><td>ما دامت الغرفة قائمة</td></tr>
+          <tr><td>معرّف تنشئه Epic لجهازك، ومعرّف عشوائي للعب الجماعي</td><td>Epic ولاعبو الغرفة</td><td>لتشغيل الغرفة، والرجوع إلى المباراة إن انقطعت</td><td>يبقى معرّف Epic لديها، ويبقى المعرّفان في جهازك حتى تحذف بيانات اللعبة</td></tr>
+          <tr><td>نوع النظام، ونوع الشبكة، ونسبة البطارية وهل الجهاز يشحن، ونسخة اللعبة</td><td>Epic ولاعبو الغرفة</td><td>لاختيار الأجهزة المضيفة</td><td>ما دامت الغرفة قائمة</td></tr>
+          <tr><td>بيانات الغرفة: الفريق والجاهزية والتصويت وإعدادات المباراة وجودة الاتصال بين الأجهزة</td><td>Epic ولاعبو الغرفة</td><td>لتشغيل الغرفة وبدء المباراة</td><td>ما دامت الغرفة قائمة</td></tr>
+          <tr><td>عنوان IP</td><td>Epic، والأجهزة التي يتصل بها جهازك في المباراة</td><td>للاتصال بالخدمة وبين الأجهزة</td><td>لا نحفظه، وما تحفظه Epic تحكمه سياستها</td></tr>
+          <tr><td>مقاييس الخدمة، مثل زمن الاستجابة ورموز الأخطاء</td><td>Epic</td><td>لتقديم خدمتها</td><td>وفق سياسة Epic</td></tr>
+          <tr><td>صوتك في الدردشة الصوتية</td><td>من تختار من لاعبي المباراة</td><td>للحديث أثناء اللعب</td><td>لا يُحفظ، ويُشغَّل لحظة وصوله</td></tr>
+          <tr><td>رسائلك في الدردشة الكتابية</td><td>من تختار من لاعبي المباراة</td><td>للتواصل أثناء اللعب</td><td>في ذاكرة الأجهزة حتى تنتهي المباراة أو تُغلق اللعبة</td></tr>
+          <tr><td>تقدّمك وإعداداتك، ونسخة المباراة الجماعية الجارية</td><td>جهازك وحده</td><td>لتستأنف اللعب</td><td>حتى تحذفها، ونسخة المباراة الجماعية تُحذف حين تنتهي</td></tr>
+          <tr><td>أوراق المسابقة (PDF) التي تحفظها</td><td>جهازك وحده</td><td>لطباعتها</td><td>حتى تحذفها</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ar-online">
     <h2>اللعب الجماعي عبر الإنترنت</h2>
-    <p>في «لعب جماعي» يلعب كل شخص على جهازه، ولا يتصل التطبيق بأي جهة حتى تفتح هذه الميزة. وتستعمل اللعبة فيها خدمة Epic Online Services من شركة Epic Games لإنشاء الغرف وتجميع الأجهزة فقط، أما حركات المباراة وإجاباتها فتنتقل بين أجهزة اللاعبين مباشرة ولا تمر بخوادم Epic.</p>
-    <ul>
-      <li><strong>ما يصل إلى Epic ويراه لاعبو الغرفة:</strong> الاسم الذي تكتبه، ومعرّف تنشئه Epic لجهازك، ومعرّف عشوائي للعب الجماعي، ونوع نظام التشغيل، ونوع الشبكة، ونسبة البطارية وهل الجهاز يشحن، ونسخة اللعبة، وبيانات الغرفة (الفريق والجاهزية والتصويت وإعدادات المباراة وجودة الاتصال بين الأجهزة). تُستعمل هذه البيانات لتشغيل الغرفة واختيار الأجهزة المضيفة فقط.</li>
-      <li><strong>عنوان IP:</strong> تراه Epic عند الاتصال بخدماتها. ولأن الاتصال بين الأجهزة مباشر، يرى كل جهاز عنوان IP للأجهزة التي يتصل بها في المباراة.</li>
-      <li><strong>مقاييس الخدمة:</strong> تجمع مكتبة Epic مقاييس تقنية تلزم لتقديم الخدمة، مثل زمن الاستجابة ورموز الأخطاء.</li>
-      <li><strong>التشفير:</strong> الاتصال المباشر بين الأجهزة مشفّر.</li>
-      <li><strong>المدة:</strong> تبقى بيانات الغرفة ما دامت الغرفة قائمة. ويبقى معرّف الجهاز لدى Epic، وعلى Android يُحذف من جهازك بإلغاء تثبيت اللعبة.</li>
-    </ul>
-    <p>تعالج Epic Games هذه البيانات بوصفها مزوّداً للخدمة، وفق <a href="https://www.epicgames.com/site/privacypolicy">سياسة الخصوصية الخاصة بها</a>.</p>
+    <p>في «لعب جماعي» يلعب كل شخص على جهازه، ويدخل اللاعبون الغرفة برمزها. وتستعمل اللعبة خدمة Epic Online Services من شركة Epic Games لإنشاء الغرف وتجميع الأجهزة فقط. وتعالج Epic ما يصلها بوصفها مزوّداً للخدمة، وفق <a href="https://www.epicgames.com/site/privacypolicy">سياسة خصوصيتها</a>.</p>
+    <p><strong>ما ينتقل بين الأجهزة مباشرة:</strong> حركات المباراة وإجاباتها، والصوت، والرسائل الكتابية. لا يمر شيء منها بخوادم Epic ولا بأي خادم لنا، فليس للعبة خادم. وقد تمر في طريقها بجهاز لاعب يستضيف المباراة، ولا يُعرض عليه منها إلا ما وُجّه إليه. والاتصال المباشر بين الأجهزة مشفّر.</p>
   </section>
 
-  <section>
+  <section id="ar-voice">
     <h2>الدردشة الصوتية</h2>
-    <p>في مباريات «لعب جماعي» يمكنك أن تتحدث مع اللاعبين الآخرين بالضغط المطوّل على زر المايك.</p>
+    <p>في مباريات «لعب جماعي» تتحدث مع اللاعبين الآخرين بزر المايك.</p>
     <ul>
-      <li><strong>متى يعمل المايك:</strong> لا يُفتح إلا ما دام الزر مضغوطاً، ويُغلق حين ترفع إصبعك أو تنتقل اللعبة إلى الخلفية. ولا تستمع اللعبة إلى ما حولك في أي وقت آخر.</li>
-      <li><strong>أين يذهب صوتك:</strong> ينتقل صوتك مشفّراً من جهازك إلى أجهزة لاعبي المباراة مباشرة، وقد يمرّ في طريقه بجهاز لاعب يستضيف المباراة. ولا يمر بخوادم Epic ولا بأي خادم لنا.</li>
-      <li><strong>لا تسجيل:</strong> لا يُسجَّل صوتك ولا يُحفظ، لا في الأجهزة ولا في الخوادم، بل يُشغَّل لحظة وصوله ثم يزول. لكننا لا نستطيع منع لاعب من تسجيل ما يسمعه بوسيلة من خارج اللعبة.</li>
-      <li><strong>من يسمعك:</strong> تختار أن يسمعك جميع لاعبي المباراة أو فريقك فقط. ويمكنك كتم أي لاعب، فلا يُشغَّل صوته على جهازك.</li>
+      <li><strong>متى يعمل المايك:</strong> لا يُفتح إلا بالزر، ما دام مضغوطاً، أو من ضغطة إلى الضغطة التالية إن اخترت ذلك في الإعدادات. وتُظهر أيقونته هل هو مفتوح أم مغلق. ويُغلق حين ترفع إصبعك أو تضغطه ثانية، وحين تظهر نافذة في اللعبة أو تنتقل اللعبة إلى الخلفية. ولا تستمع اللعبة إلى ما حولك في غير ذلك.</li>
+      <li><strong>أين يذهب صوتك:</strong> إلى أجهزة لاعبي المباراة مباشرة، كما في قسم «اللعب الجماعي عبر الإنترنت».</li>
+      <li><strong>لا تسجيل:</strong> لا يُسجَّل صوتك ولا يُحفظ في أي جهاز، بل يُشغَّل لحظة وصوله ثم يزول.</li>
+      <li><strong>من يسمعك:</strong> تختار أن يسمعك جميع لاعبي المباراة أو فريقك فقط، ويمكنك كتم أي لاعب.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>مشاركة البيانات</h2>
-    <p>لا نبيع أي بيانات، ولا نشاركها لأغراض إعلانية. في «لعب جماعي» وحده تصل البيانات المذكورة أعلاه إلى Epic Games بوصفها مزوّداً للخدمة، وإلى اللاعبين الآخرين في الغرفة نفسها. أما صوتك فلا يسمعه إلا من اخترت من لاعبي المباراة، ولا يصل إلى Epic.</p>
+  <section id="ar-text">
+    <h2>الدردشة الكتابية</h2>
+    <p>في مباريات «لعب جماعي» تكتب رسالة قصيرة إلى اللاعبين الآخرين، أو تختار عبارة جاهزة.</p>
+    <ul>
+      <li><strong>أين تذهب رسالتك:</strong> من جهازك إلى جهاز اللاعب الذي يدير المباراة، ثم إلى أجهزة من يقرؤها، كما في قسم «اللعب الجماعي عبر الإنترنت».</li>
+      <li><strong>لا حفظ:</strong> تبقى رسائل المباراة في ذاكرة الأجهزة حتى تنتهي المباراة أو تُغلق اللعبة، ولا تُحفظ في ملف.</li>
+      <li><strong>من يقرؤها:</strong> تختار أن يقرأها جميع لاعبي المباراة أو فريقك فقط.</li>
+      <li><strong>الحماية:</strong> تُخفى الكلمات المسيئة المعروفة بعلامة ***، ومن تكتمه لا تظهر رسائله ولا يُشغَّل صوته على جهازك.</li>
+    </ul>
   </section>
 
-  <section>
-    <h2>البيانات المحفوظة على جهازك</h2>
-    <p>قد تحفظ اللعبة تقدّمك وإعداداتك محليًا على جهازك فقط، ولا تُرسَل هذه البيانات إلى أي خادم. وفي «لعب جماعي» يحفظ كل جهاز نسخة من المباراة الجارية ليمكن استئنافها، وتُحذف عند انتهائها. على Android يمكنك حذف بيانات اللعبة بإلغاء تثبيتها أو مسح بياناتها من إعدادات الجهاز، وعلى Windows تبقى في مجلد بيانات المستخدم (AppData) حتى تحذفها. أما أوراق المسابقة (PDF) التي تحفظها بنفسك في مجلد التنزيلات فتبقى حتى تحذفها.</p>
+  <section id="ar-share">
+    <h2>المشاركة</h2>
+    <p>لا نبيع أي بيانات، ولا نشاركها لأغراض إعلانية. وفي «لعب جماعي» وحده تصل البيانات المبيّنة في الجدول إلى Epic Games بوصفها مزوّداً للخدمة، وإلى اللاعبين الآخرين في الغرفة. ولا يسمع صوتك ولا يقرأ رسائلك إلا من اخترت من لاعبي المباراة. لكننا لا نستطيع منع لاعب من تسجيل ما يسمعه أو نقل ما يقرؤه بوسيلة من خارج اللعبة.</p>
   </section>
 
-  <section>
+  <section id="ar-transfer">
+    <h2>نقل البيانات خارج المملكة</h2>
+    <p>قد تكون خوادم Epic خارج المملكة العربية السعودية، وهناك تُعالَج بيانات الغرفة ومعرّف جهازك لدى Epic وعنوان IP ومقاييس الخدمة. أما حركات المباراة والصوت والرسائل فلا تصل إلى تلك الخوادم.</p>
+  </section>
+
+  <section id="ar-retention">
+    <h2>مدة الاحتفاظ</h2>
+    <ul>
+      <li>بيانات الغرفة: ما دامت الغرفة قائمة.</li>
+      <li>معرّف جهازك لدى Epic: يبقى لديها. وفي جهازك يبقى معرّفاك حتى تحذف بيانات اللعبة.</li>
+      <li>الصوت لا يُحفظ، والرسائل في الذاكرة حتى تنتهي المباراة أو تُغلق اللعبة.</li>
+      <li>تقدّمك وإعداداتك في جهازك حتى تحذفها، ونسخة المباراة الجماعية الجارية تُحذف حين تنتهي.</li>
+      <li>أوراق المسابقة (PDF) في مجلد التنزيلات حتى تحذفها.</li>
+    </ul>
+    <p>على Android تحذف بيانات اللعبة كلها بإلغاء تثبيتها أو مسح بياناتها من إعدادات الجهاز. وعلى Windows تبقى في مجلد بيانات المستخدم (AppData) حتى تحذفها.</p>
+  </section>
+
+  <section id="ar-security">
+    <h2>الأمان</h2>
+    <p>الاتصال المباشر بين الأجهزة مشفّر. وليس للعبة خادم تُجمع فيه بياناتك، ولا تطلب حساباً ولا كلمة مرور.</p>
+  </section>
+
+  <section id="ar-rights">
+    <h2>حقوقك وطلب الحذف</h2>
+    <ul>
+      <li><strong>بنفسك:</strong> تحذف كل ما في جهازك بإلغاء تثبيت اللعبة أو مسح بياناتها، وترفض إذن المايك أو تسحبه من إعدادات الجهاز، وتكتم أي لاعب، وتغادر الغرفة متى شئت.</li>
+      <li><strong>بمراسلتنا:</strong> تسألنا عما يخصك من بيانات أو تطلب حذفه على البريد في قسم «التواصل»، ونرد خلال 30 يوماً. ولا نحفظ بياناتك في أي خادم لنا.</li>
+      <li><strong>ما لدى Epic:</strong> تحفظ Epic معرّف جهازك. وإن طلبت حذفه ساعدناك في إيصال طلبك إليها، ولك أن تراسلها مباشرة وفق سياستها.</li>
+    </ul>
+  </section>
+
+  <section id="ar-perms">
     <h2>الأذونات</h2>
     <ul>
-      <li><strong>التخزين:</strong> يُستعمل فقط لحفظ ورقة المسابقة بصيغة PDF في مجلد التنزيلات عندما تطلب ذلك، على إصدارات Android القديمة. لا تقرأ اللعبة ملفاتك ولا تصل إليها.</li>
-      <li><strong>الاهتزاز:</strong> لتنبيهك أثناء اللعب، ويمكن إيقافه من إعدادات اللعبة.</li>
-      <li><strong>الميكروفون:</strong> للدردشة الصوتية في «لعب جماعي» وحدها. يُطلب عند أول ضغطة على زر المايك، لا عند فتح اللعبة. وإن رفضته أو سحبته لاحقاً من إعدادات الجهاز بقيت اللعبة كلها تعمل، وتسمع الآخرين دون أن يسمعوك.</li>
+      <li><strong>التخزين:</strong> على إصدارات Android القديمة فقط، لحفظ ورقة المسابقة (PDF) في مجلد التنزيلات حين تطلب ذلك. ولا تقرأ اللعبة ملفاتك.</li>
+      <li><strong>الاهتزاز:</strong> لتنبيهك أثناء اللعب، ويمكنك إيقافه من إعدادات اللعبة.</li>
       <li><strong>الإنترنت وحالة الشبكة:</strong> في «لعب جماعي» وحده، للاتصال بالغرفة وباللاعبين، ولمعرفة نوع الشبكة عند اختيار الأجهزة المضيفة.</li>
+      <li><strong>الميكروفون:</strong> للدردشة الصوتية وحدها. يُطلب عند أول ضغطة على زر المايك، لا عند فتح اللعبة. وإن رفضته أو سحبته لاحقاً بقيت اللعبة كلها تعمل، وتسمع الآخرين دون أن يسمعوك.</li>
     </ul>
-    <p>لا تطلب اللعبة أي إذن آخر، ولا تحتاج إلى الإنترنت إلا في «لعب جماعي».</p>
+    <p>ولا تطلب اللعبة أي إذن آخر.</p>
   </section>
 
-  <section>
+  <section id="ar-children">
     <h2>الأطفال</h2>
-    <p>اللعبة موجهة لمن تبلغ أعمارهم 10 أعوام فأكثر. لا تطلب اللعبة اسماً حقيقياً ولا أي معلومات تعريفية، ولا تُرسل في «لعب جماعي» إلا البيانات المذكورة أعلاه. والدردشة الصوتية لا تكون إلا بين لاعبي الغرفة نفسها، ويدخلها اللاعبون برمزها، ولا يُفتح المايك إلا بعد إذنك وما دام الزر مضغوطاً.</p>
+    <p>اللعبة موجّهة لمن تبلغ أعمارهم 10 أعوام فأكثر، ولا تطلب اسماً حقيقياً ولا أي معلومات تعريفية. والدردشة الصوتية والكتابية لا تكونان إلا بين لاعبي الغرفة نفسها، ويدخلها اللاعبون برمزها، ويستطيع كل لاعب كتم من يشاء. ولا يُفتح المايك إلا بعد الإذن وبالزر، ويستطيع الوالدان منع إذن المايك من إعدادات الجهاز.</p>
   </section>
 
-  <section>
-    <h2>التغييرات على هذه السياسة</h2>
-    <p>قد نحدّث هذه السياسة من وقت لآخر، وسيتم نشر أي تحديث في هذه الصفحة مع تعديل تاريخ آخر تحديث.</p>
+  <section id="ar-changes">
+    <h2>التغييرات</h2>
+    <p>قد نحدّث هذه السياسة، وننشر كل تحديث في هذه الصفحة مع تغيير تاريخ آخر تحديث في أعلاها.</p>
   </section>
 
-  <section>
-    <h2>التواصل معنا</h2>
-    <p>لأي استفسار حول الخصوصية، راسلنا على: <span dir="ltr">ibrahim.hulayil@gmail.com</span></p>
+  <section id="ar-contact">
+    <h2>التواصل</h2>
+    <p>لأي سؤال عن الخصوصية أو طلب يخص بياناتك، راسل إبراهيم الهليل على: <span dir="ltr">ibrahim.hulayil@gmail.com</span></p>
   </section>
+</div>
 
-  <div class="en" lang="en">
+<div class="block en" id="en" dir="ltr" lang="en">
+  <header>
+    <nav class="lang" aria-label="Language"><a href="#ar" lang="ar" dir="rtl">العربية</a><span aria-hidden="true">|</span><a href="#en">English</a></nav>
     <h1>Privacy Policy — Maarik (معارك)</h1>
     <p class="meta">Last updated: December 18, 2026</p>
-    <section><h2>Information we collect</h2><p>When you play on one device, Maarik collects no personal or device data and does not connect to the internet. It requires no account or sign-in, shows no ads, and uses no analytics, tracking, or advertising ID. What is sent when you use the Online play feature and its voice chat is described in the next two sections.</p></section>
-    <section><h2>Online play</h2><p>In Online play, each person plays on their own device, and the app connects to nothing until you open this feature. It then uses Epic Online Services, by Epic Games, only to create rooms and bring the devices together; the match's moves and answers travel directly between the players' devices and do not pass through Epic's servers.</p><ul><li><strong>Sent to Epic and seen by the players in the room:</strong> the name you type, an identifier Epic creates for your device, a random identifier for online play, your operating system, your network type, your battery level and whether the device is charging, the game version, and the room's data (team, readiness, votes, match settings, and link quality between devices). This data is used only to run the room and to choose the host devices.</li><li><strong>IP address:</strong> Epic sees it when the app connects to its services. Because devices connect directly, each device sees the IP address of the devices it connects to in the match.</li><li><strong>Service metrics:</strong> Epic's library collects technical metrics needed to provide the service, such as latency and error codes.</li><li><strong>Encryption:</strong> the direct connection between devices is encrypted.</li><li><strong>Retention:</strong> room data lasts as long as the room exists. The device identifier stays with Epic; on Android it is removed from your device when you uninstall the game.</li></ul><p>Epic Games processes this data as a service provider, under <a href="https://www.epicgames.com/site/privacypolicy">its own privacy policy</a>.</p></section>
-    <section><h2>Voice chat</h2><p>In Online play matches, you can talk to the other players by holding the mic button.</p><ul><li><strong>When the mic is on:</strong> it opens only while you hold the button, and closes when you lift your finger or the game goes to the background. The game does not listen to your surroundings at any other time.</li><li><strong>Where your voice goes:</strong> it travels, encrypted, from your device directly to the devices of the players in the match; on its way it may pass through the device of a player who hosts the match. It does not pass through Epic's servers or any server of ours.</li><li><strong>No recording:</strong> your voice is not recorded or stored on any device or server; it is played as it arrives and then gone. We cannot, however, stop a player from recording what they hear by means outside the game.</li><li><strong>Who hears you:</strong> you choose whether everyone in the match or only your team hears you. You can mute any player, and their voice is then not played on your device.</li></ul></section>
-    <section><h2>Sharing</h2><p>We do not sell any data or share it for advertising. Only in Online play does the data above go to Epic Games, as a service provider, and to the other players in the same room. Your voice is heard only by the players in the match you choose, and it does not go to Epic.</p></section>
-    <section><h2>Data stored on your device</h2><p>The game may store your progress and settings locally on your device only. This data is never sent to any server. In Online play each device keeps a copy of the current match so that it can be resumed; it is deleted when the match ends. On Android the game's data is removed by uninstalling the game or clearing its data; on Windows it stays in your user data folder (AppData) until you delete it. Quiz sheets (PDF) you save to your Downloads folder stay until you delete them.</p></section>
-    <section><h2>Permissions</h2><ul><li><strong>Storage:</strong> used only to save a printable quiz sheet (PDF) to your Downloads folder when you ask for it, on older Android versions. The game does not read or access your files.</li><li><strong>Vibration:</strong> for in-game feedback; it can be turned off in the game's settings.</li><li><strong>Microphone:</strong> only for voice chat in Online play. It is requested the first time you press the mic button, not when the game opens. If you deny it, or revoke it later in your device settings, the whole game still works and you can hear the others without them hearing you.</li><li><strong>Internet and network state:</strong> only in Online play, to connect to the room and the players, and to know the network type when choosing host devices.</li></ul><p>The game requests no other permissions and needs an internet connection only for Online play.</p></section>
-    <section><h2>Children</h2><p>The game is intended for users aged 10 and over. It asks for no real name or identifying information, and in Online play it sends only the data described above. Voice chat happens only between players in the same room, who join it with its code, and the mic opens only after you allow it and while the button is held.</p></section>
-    <section><h2>Changes</h2><p>We may update this policy from time to time. Updates will be posted on this page with a new "last updated" date.</p></section>
-    <section><h2>Contact</h2><p>For privacy questions, email: ibrahim.hulayil@gmail.com</p></section>
+  </header>
+
+  <div class="summary">
+    <h2>In short</h2>
+    <ul>
+      <li>No ads, no tracking, and we sell no data.</li>
+      <li>Playing on one device sends nothing and needs no internet connection.</li>
+      <li>In Online play the game uses Epic's service only to create rooms and bring devices together.</li>
+      <li>Match moves, voice and messages travel directly between the players' devices, and voice and messages are not stored.</li>
+      <li>The mic opens only with its button, and only after you allow it.</li>
+      <li>Questions: ibrahim.hulayil@gmail.com</li>
+    </ul>
   </div>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#en-who">Who we are</a></li>
+      <li><a href="#en-collect">What we collect</a></li>
+      <li><a href="#en-table">Data table</a></li>
+      <li><a href="#en-online">Online play</a></li>
+      <li><a href="#en-voice">Voice chat</a></li>
+      <li><a href="#en-text">Text chat</a></li>
+      <li><a href="#en-share">Sharing</a></li>
+      <li><a href="#en-transfer">Transfer outside Saudi Arabia</a></li>
+      <li><a href="#en-retention">Retention</a></li>
+      <li><a href="#en-security">Security</a></li>
+      <li><a href="#en-rights">Your rights and deletion</a></li>
+      <li><a href="#en-perms">Permissions</a></li>
+      <li><a href="#en-children">Children</a></li>
+      <li><a href="#en-changes">Changes</a></li>
+      <li><a href="#en-contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <section id="en-who">
+    <h2>Who we are</h2>
+    <p>Maarik is a game developed by Ibrahim Al-Hulayil, who is responsible for the data this policy covers. The policy explains what data the game handles on Android and Windows, why, who sees it, and how you control it. By using the game you agree to this policy.</p>
+  </section>
+
+  <section id="en-collect">
+    <h2>What we collect</h2>
+    <p>When you play on one device, the game collects no personal or device data, does not connect to the internet, and requires no account or sign-in. It shows no ads and uses no analytics, tracking or advertising ID.</p>
+    <p>The app connects to nothing until you open Online play. What is sent then is set out in the table below and the sections after it.</p>
+  </section>
+
+  <section id="en-table">
+    <h2>Data table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Who sees it</th><th>Why</th><th>How long</th></tr></thead>
+        <tbody>
+          <tr><td>The name you type in Online play</td><td>Epic and the players in the room</td><td>So the players know you</td><td>While the room exists</td></tr>
+          <tr><td>An identifier Epic creates for your device, and a random identifier for online play</td><td>Epic and the players in the room</td><td>To run the room, and to rejoin a match after a disconnection</td><td>Epic keeps its identifier; both stay on your device until you delete the game's data</td></tr>
+          <tr><td>Your system, network type, battery level and whether the device is charging, and the game version</td><td>Epic and the players in the room</td><td>To choose the host devices</td><td>While the room exists</td></tr>
+          <tr><td>Room data: team, readiness, votes, match settings, and link quality between devices</td><td>Epic and the players in the room</td><td>To run the room and start the match</td><td>While the room exists</td></tr>
+          <tr><td>IP address</td><td>Epic, and the devices yours connects to in the match</td><td>To connect to the service and between devices</td><td>We do not store it; what Epic keeps is governed by its policy</td></tr>
+          <tr><td>Service metrics, such as latency and error codes</td><td>Epic</td><td>To provide its service</td><td>Under Epic's policy</td></tr>
+          <tr><td>Your voice in voice chat</td><td>The players in the match you choose</td><td>To talk while playing</td><td>Not stored; played as it arrives</td></tr>
+          <tr><td>Your messages in text chat</td><td>The players in the match you choose</td><td>To communicate while playing</td><td>In the devices' memory until the match ends or the game closes</td></tr>
+          <tr><td>Your progress and settings, and the current online match</td><td>Your device only</td><td>So you can resume playing</td><td>Until you delete them; the online match copy is deleted when it ends</td></tr>
+          <tr><td>Quiz sheets (PDF) you save</td><td>Your device only</td><td>To print them</td><td>Until you delete them</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="en-online">
+    <h2>Online play</h2>
+    <p>In Online play each person plays on their own device, and players join a room with its code. The game uses Epic Online Services, by Epic Games, only to create rooms and bring the devices together. Epic processes what it receives as a service provider, under <a href="https://www.epicgames.com/site/privacypolicy">its own privacy policy</a>.</p>
+    <p><strong>What travels directly between devices:</strong> the match's moves and answers, voice, and text messages. None of it passes through Epic's servers or any server of ours; the game has no server. On its way it may pass through the device of a player who hosts the match, which shows only what is meant for it. The direct connection between devices is encrypted.</p>
+  </section>
+
+  <section id="en-voice">
+    <h2>Voice chat</h2>
+    <p>In Online play matches you talk to the other players with the mic button.</p>
+    <ul>
+      <li><strong>When the mic is on:</strong> it opens only with the button, while you hold it, or from one tap to the next if you choose that in the settings. Its icon shows whether it is open or closed. It closes when you lift your finger or tap again, and when a window opens in the game or the game goes to the background. The game does not listen to your surroundings at any other time.</li>
+      <li><strong>Where your voice goes:</strong> directly to the devices of the players in the match, as described under Online play.</li>
+      <li><strong>No recording:</strong> your voice is not recorded or stored on any device; it is played as it arrives and then gone.</li>
+      <li><strong>Who hears you:</strong> you choose whether everyone in the match or only your team hears you, and you can mute any player.</li>
+    </ul>
+  </section>
+
+  <section id="en-text">
+    <h2>Text chat</h2>
+    <p>In Online play matches you can write a short message to the other players, or pick a ready-made phrase.</p>
+    <ul>
+      <li><strong>Where your message goes:</strong> from your device to the device of the player who runs the match, then to the devices of those who read it, as described under Online play.</li>
+      <li><strong>Not stored:</strong> a match's messages stay in the devices' memory until the match ends or the game closes, and are not saved to a file.</li>
+      <li><strong>Who reads it:</strong> you choose whether everyone in the match or only your team reads it.</li>
+      <li><strong>Protection:</strong> known offensive words are hidden as ***, and a player you mute has their messages hidden and their voice not played on your device.</li>
+    </ul>
+  </section>
+
+  <section id="en-share">
+    <h2>Sharing</h2>
+    <p>We do not sell any data or share it for advertising. Only in Online play does the data in the table go to Epic Games, as a service provider, and to the other players in the room. Only the players in the match you choose hear your voice and read your messages. We cannot, however, stop a player from recording what they hear or passing on what they read by means outside the game.</p>
+  </section>
+
+  <section id="en-transfer">
+    <h2>Transfer outside Saudi Arabia</h2>
+    <p>Epic's servers may be outside Saudi Arabia, and that is where room data, your device's Epic identifier, your IP address and service metrics are processed. Match moves, voice and messages do not reach those servers.</p>
+  </section>
+
+  <section id="en-retention">
+    <h2>Retention</h2>
+    <ul>
+      <li>Room data: while the room exists.</li>
+      <li>Your device's Epic identifier: kept by Epic. On your device, both identifiers stay until you delete the game's data.</li>
+      <li>Voice is not stored; messages stay in memory until the match ends or the game closes.</li>
+      <li>Your progress and settings stay on your device until you delete them; the copy of a current online match is deleted when it ends.</li>
+      <li>Quiz sheets (PDF) stay in your Downloads folder until you delete them.</li>
+    </ul>
+    <p>On Android, uninstalling the game or clearing its data in the device settings deletes all of it. On Windows it stays in your user data folder (AppData) until you delete it.</p>
+  </section>
+
+  <section id="en-security">
+    <h2>Security</h2>
+    <p>The direct connection between devices is encrypted. The game has no server that collects your data, and it asks for no account or password.</p>
+  </section>
+
+  <section id="en-rights">
+    <h2>Your rights and deletion</h2>
+    <ul>
+      <li><strong>On your own:</strong> delete everything on your device by uninstalling the game or clearing its data, deny or revoke the microphone permission in your device settings, mute any player, and leave a room whenever you like.</li>
+      <li><strong>By contacting us:</strong> ask what data concerns you, or request its deletion, at the email under Contact. We reply within 30 days. We keep none of your data on any server of ours.</li>
+      <li><strong>What Epic holds:</strong> Epic keeps your device's identifier. If you ask for its deletion, we will help pass your request on to Epic, and you may also contact Epic directly under its policy.</li>
+    </ul>
+  </section>
+
+  <section id="en-perms">
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Storage:</strong> on older Android versions only, to save a quiz sheet (PDF) to your Downloads folder when you ask. The game does not read your files.</li>
+      <li><strong>Vibration:</strong> for in-game feedback; you can turn it off in the game's settings.</li>
+      <li><strong>Internet and network state:</strong> only in Online play, to connect to the room and the players, and to know the network type when choosing host devices.</li>
+      <li><strong>Microphone:</strong> only for voice chat. It is requested the first time you press the mic button, not when the game opens. If you deny it or revoke it later, the whole game still works, and you hear the others without them hearing you.</li>
+    </ul>
+    <p>The game requests no other permissions.</p>
+  </section>
+
+  <section id="en-children">
+    <h2>Children</h2>
+    <p>The game is intended for users aged 10 and over, and it asks for no real name or identifying information. Voice and text chat happen only between players in the same room, who join it with its code, and each player can mute anyone. The mic opens only after permission is given and with the button, and parents can deny the microphone permission in the device settings.</p>
+  </section>
+
+  <section id="en-changes">
+    <h2>Changes</h2>
+    <p>We may update this policy. Every update is posted on this page with a new "last updated" date at the top.</p>
+  </section>
+
+  <section id="en-contact">
+    <h2>Contact</h2>
+    <p>For privacy questions or requests about your data, email Ibrahim Al-Hulayil at: ibrahim.hulayil@gmail.com</p>
+  </section>
+</div>
+
 </main>
 </body>
 </html>
